@@ -28,7 +28,7 @@ export default function Reviews() {
             <figure
               key={review.name}
               data-reveal
-              className="flex flex-col rounded-2xl border border-bone/10 bg-white/[0.03] p-8"
+              className="flex flex-col rounded-2xl border border-bone/10 bg-white/[0.03] p-6 md:p-8"
             >
               <p className="text-gold tracking-[0.2em]" aria-label={`${review.rating} out of 5 stars`}>
                 {'★'.repeat(review.rating)}

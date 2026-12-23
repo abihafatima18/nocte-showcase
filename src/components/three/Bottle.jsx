@@ -36,11 +36,11 @@ function makeLabelTexture({ label, accent }) {
     ctx.textBaseline = 'middle';
     // Two copies, so the wordmark reads from the front whichever way the bottle is turned.
     for (const x of [512, 1536]) {
-      ctx.font = '600 118px "Cormorant Garamond", Georgia, serif';
-      ctx.letterSpacing = '24px';
+      ctx.font = '600 104px "Cormorant Garamond", Georgia, serif';
+      ctx.letterSpacing = '18px';
       ctx.fillText('NOCTE', x, 170);
-      ctx.font = '500 38px Inter, system-ui, sans-serif';
-      ctx.letterSpacing = '12px';
+      ctx.font = '500 32px Inter, system-ui, sans-serif';
+      ctx.letterSpacing = '9px';
       ctx.fillText('EAU DE PARFUM · 100 ML', x, 310);
       ctx.letterSpacing = '0px';
     }

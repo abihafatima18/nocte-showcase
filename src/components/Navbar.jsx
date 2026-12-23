@@ -25,7 +25,7 @@ export default function Navbar() {
   };
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 bg-ink/85 px-6 py-4 md:px-10">
+    <header className="fixed inset-x-0 top-0 z-50 bg-ink/95 px-6 py-4 md:px-10">
       <div className="flex items-center justify-between">
         <a href="#top" onClick={closeMenu} className="font-display text-2xl tracking-[0.35em]">
           NOCTE

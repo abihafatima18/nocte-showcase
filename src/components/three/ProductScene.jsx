@@ -12,6 +12,10 @@ const DIST_KEYS = [[0, 7.4], [0.125, 7.0], [0.375, 5.8], [0.625, 5.6], [0.76, 5.
 const HEIGHT_KEYS = [[0, 0.4], [0.125, 0.5], [0.375, 1.0], [0.625, 0.4], [0.76, 0.4], [0.84, 0.8], [1, 1.2]];
 const LOOK_Y = 0.4;
 const EXPLODE_KEYS = [[0, 0], [0.5, 0], [0.6, 1], [0.76, 1], [0.84, 0], [1, 0]];
+// Narrow screens only: the camera pulls back and the bottle rises through the scroll,
+// so every copy panel has clear space below the bottle and the header stays clear above it.
+const NARROW_ZOOM_KEYS = [[0, 1], [0.5, 1], [0.56, 1.5], [1, 1.5]];
+const NARROW_LIFT_KEYS = [[0, 0.8], [0.5, 0.8], [0.56, 0.95], [0.84, 1.3], [1, 1.3]];
 
 // Lights the glass with a built-in room environment. Nothing is fetched over the network.
 function LocalEnvironment() {
@@ -32,7 +36,7 @@ function LocalEnvironment() {
 // Reads scroll progress each frame, damps toward the keyframes, then moves the camera and bottle.
 function Rig({ progressRef, stateRef, onReady, children }) {
   const group = useRef(null);
-  const current = useRef({ dist: 6.5, height: 0.4, rot: 0, explode: 0 });
+  const current = useRef({ dist: 6.5, height: 0.4, rot: 0, explode: 0, zoom: 1, lift: 0.8 });
   const frames = useRef(0);
 
   useFrame((state, dt) => {
@@ -44,17 +48,19 @@ function Rig({ progressRef, stateRef, onReady, children }) {
     c.height += (sample(HEIGHT_KEYS, p) - c.height) * k;
     c.explode += (sample(EXPLODE_KEYS, p) - c.explode) * k;
     c.rot += (p * Math.PI * 3 - c.rot) * k;
-
-    state.camera.position.set(0, c.height, c.dist);
-    state.camera.lookAt(0, LOOK_Y, 0);
+    c.zoom += (sample(NARROW_ZOOM_KEYS, p) - c.zoom) * k;
+    c.lift += (sample(NARROW_LIFT_KEYS, p) - c.lift) * k;
 
     // Wide screens: the bottle sits right of centre, leaving room for the copy on the left.
     // The offset scales with distance so it stays in the right half at every zoom level.
-    // Narrow screens: the bottle is smaller and sits high, above the copy panel.
+    // Narrow screens: the camera pulls back and the bottle rises, so the copy panel never covers it.
     const wide = state.size.width >= 768;
+    state.camera.position.set(0, c.height, wide ? c.dist : c.dist * c.zoom);
+    state.camera.lookAt(0, LOOK_Y, 0);
+
     group.current.rotation.y = c.rot;
-    group.current.position.set(wide ? 0.15 * c.dist : 0, wide ? 0 : 1.0, 0);
-    group.current.scale.setScalar(wide ? 1 : 0.75);
+    group.current.position.set(wide ? 0.15 * c.dist : 0, wide ? 0 : c.lift, 0);
+    group.current.scale.setScalar(wide ? 1 : 0.7);
 
     stateRef.current.explode = c.explode;
 

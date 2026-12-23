@@ -19,11 +19,13 @@ export default function About() {
           ))}
         </div>
 
-        <dl data-reveal className="grid grid-cols-3 gap-6 border-t border-bone/10 pt-10">
+        <dl data-reveal className="grid grid-cols-3 gap-4 border-t border-bone/10 pt-10 md:gap-6">
           {ABOUT.stats.map((stat) => (
             <div key={stat.label}>
-              <dd className="font-display text-4xl text-gold md:text-5xl">{stat.value}</dd>
-              <dt className="mt-3 text-xs uppercase tracking-[0.2em] text-bone/50">{stat.label}</dt>
+              <dd className="whitespace-nowrap font-display text-3xl text-gold md:text-5xl">{stat.value}</dd>
+              <dt className="mt-3 text-[11px] uppercase tracking-[0.15em] text-bone/50 md:text-xs md:tracking-[0.2em]">
+                {stat.label}
+              </dt>
             </div>
           ))}
         </dl>
