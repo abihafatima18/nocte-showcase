@@ -10,7 +10,8 @@ export function useLenis(enabled) {
   useEffect(() => {
     if (!enabled) return undefined;
 
-    const lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+    // `anchors` lets in-page links such as #services scroll with the same easing.
+    const lenis = new Lenis({ duration: 1.15, smoothWheel: true, anchors: true });
     const onScroll = () => ScrollTrigger.update();
     const tick = (time) => lenis.raf(time * 1000);
 

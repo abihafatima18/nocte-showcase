@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 /**
  * Reports 0-100 loading progress. Half comes from web fonts, half from the
@@ -9,6 +9,8 @@ export function usePreloader({ sceneReady, minDuration = 1200 }) {
   const [fontsReady, setFontsReady] = useState(false);
   const [minElapsed, setMinElapsed] = useState(false);
   const [progress, setProgress] = useState(0);
+  // Kept in a ref so the easing carries on from where it is when the target changes.
+  const valueRef = useRef(0);
 
   useEffect(() => {
     let alive = true;
@@ -31,11 +33,11 @@ export function usePreloader({ sceneReady, minDuration = 1200 }) {
 
   // Ease the displayed number toward the target; stop once it arrives.
   useEffect(() => {
-    let value = 0;
     let raf = 0;
     const step = () => {
-      const next = Math.abs(target - value) < 0.5 ? target : value + (target - value) * 0.1;
-      value = next;
+      const current = valueRef.current;
+      const next = Math.abs(target - current) < 0.5 ? target : current + (target - current) * 0.1;
+      valueRef.current = next;
       setProgress(Math.round(next));
       if (next !== target) raf = requestAnimationFrame(step);
     };

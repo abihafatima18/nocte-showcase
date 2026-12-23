@@ -1,6 +1,20 @@
-# Nocte: Scroll-Driven 3D Product Showcase
+# Nocte: Scroll-Driven 3D Product Landing Page
 
-A single-product, front-end-only showcase for a fictional perfume, **Nocte Eau de Parfum**. The bottle is a 3D model that rotates, zooms and explodes into its parts as you scroll. There is no backend, no card form and no payment: the bag and variant selection live in React state.
+A front-end-only landing page for a fictional perfume, **Nocte Eau de Parfum**. The hero is a 3D bottle that rotates, zooms and explodes into its parts as you scroll. Below it are About, Services, Reviews and Contact sections, plus a header and footer. There is no backend, no payment and no real form submission: the bag and variant selection live in React state, and the contact form only validates and shows a message.
+
+## Page sections
+
+| Section | Anchor | What it does |
+| --- | --- | --- |
+| Header | fixed | Brand, links to each section, Specs drawer, bag counter. Collapses to a Menu button below 1024px |
+| Hero and product story | `#top` | Pinned 3D scroll story, four panels, finish picker and Add to bag |
+| About | `#about` | Brand story and three stats |
+| Services | `#services` | Three service cards |
+| Reviews | `#reviews` | Three sample reviews with star ratings |
+| Contact | `#contact` | Form with client-side validation and a demo success message, plus email and hours |
+| Footer | none | Brand, links, concierge email, copyright |
+
+Sections fade in as they scroll into view (`hooks/useReveal.js`). The copy for every section lives in `src/data/landing.js`, so edit it there.
 
 ## Setup
 
@@ -45,7 +59,8 @@ src/
   index.css                  Tailwind theme (colours, fonts) and small global rules
   components/
     Preloader.jsx            0 to 100% overlay until fonts and the first 3D frames are ready
-    Navbar.jsx               Brand, specs link and bag counter
+    Navbar.jsx               Header: section links, Specs, bag counter, mobile menu
+    Footer.jsx               Footer: brand, links, concierge email, copyright
     ScrollStory.jsx          Scroll track, sticky stage, panel cross-fades
     Hero.jsx                 Panel 1
     FeaturePanel.jsx         Panels 2 and 3
@@ -54,15 +69,22 @@ src/
     DrawerShell.jsx          One slide-over shared by specs and bag
     SpecsDrawer.jsx          Specification list
     MockBag.jsx              Bag with quantity controls (no checkout)
+    landing/
+      About.jsx              About section with stats
+      Services.jsx           Service cards
+      Reviews.jsx            Sample review cards
+      Contact.jsx            Contact form (validation only) and contact details
     three/
       ProductScene.jsx       R3F canvas, camera rig, scroll keyframes
       Bottle.jsx             Procedural bottle with explode parts and colour easing
   context/StoreContext.jsx   Variant, bag and drawer state (useReducer)
   hooks/
-    useLenis.js              Lenis smooth scrolling, synced to GSAP's ticker
+    useLenis.js              Lenis smooth scrolling (with anchor links), synced to GSAP's ticker
     usePreloader.js          Loading progress and minimum display time
+    useReveal.js             Fade-in on scroll for elements marked data-reveal
   lib/gsap.js                GSAP + ScrollTrigger registered once
   data/product.js            Variants, specs, copy for each panel, price formatting
+  data/landing.js            Copy for About, Services, Reviews and Contact
   utils/math.js              Keyframe sampling, smoothstep, clamp
 ```
 
@@ -91,3 +113,5 @@ On Vercel, import the GitHub repository and deploy. On Netlify, use "Import from
 - The bottle is procedural, so it will look more stylised than a studio render.
 - Google Fonts (Cormorant Garamond and Inter) load from the network. If they fail, the site falls back to Georgia and the system sans-serif, and the label redraws once the display font is ready.
 - "Add to bag" and the bag are demo-only. Nothing is stored between visits.
+- The reviews are sample text. Replace them in `src/data/landing.js` with real customer reviews before launch.
+- The contact form checks its fields and shows a message, but sends nothing. To receive messages, connect it to an email service or an API in `Contact.jsx`.

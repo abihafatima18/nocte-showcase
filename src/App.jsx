@@ -6,6 +6,11 @@ import { ScrollTrigger } from './lib/gsap.js';
 import Preloader from './components/Preloader.jsx';
 import Navbar from './components/Navbar.jsx';
 import ScrollStory from './components/ScrollStory.jsx';
+import About from './components/landing/About.jsx';
+import Services from './components/landing/Services.jsx';
+import Reviews from './components/landing/Reviews.jsx';
+import Contact from './components/landing/Contact.jsx';
+import Footer from './components/Footer.jsx';
 import DrawerShell from './components/DrawerShell.jsx';
 
 function Experience() {
@@ -42,9 +47,15 @@ function Experience() {
     <>
       {!preloaderGone && <Preloader progress={progress} done={ready} />}
       <Navbar />
-      <main>
+      <main id="top">
+        {/* Hero and product showcase: the pinned 3D scroll story. */}
         <ScrollStory onSceneReady={() => setSceneReady(true)} />
+        <About />
+        <Services />
+        <Reviews />
+        <Contact />
       </main>
+      <Footer />
       <DrawerShell />
     </>
   );
